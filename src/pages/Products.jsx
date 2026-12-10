@@ -120,9 +120,7 @@ export default function Products() {
             </div>
           ) : (
             <>
-              {/* <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-                {visible.map((p) => <ProductCard key={p._id || p.id} product={p} />)}
-              </div> */}
+              
               <div className="mt-10">
                 <Pagination page={page} totalPages={totalPages} onChange={(n) => update({ page: n })} />
               </div>
