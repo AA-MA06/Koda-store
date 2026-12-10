@@ -13,6 +13,7 @@ import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
 import MyOrders from "./pages/Orders/UserOrders";
 import OrderDetails from "./pages/Orders/OrderDetails";
+import Profile from './pages/Profile';
 
 const P = (title) => <PagePlaceholder title={title} />;
 
@@ -45,7 +46,7 @@ export default function App() {
           <Route path="/checkout" element={P("Checkout")} />
           <Route path="/checkout/payment" element={P("Payment")} />
           <Route path="/order-success" element={P("Order Success")} />
-          <Route path="/profile" element={P("Profile")} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="/profile/orders" element={<MyOrders />} />
           <Route path="/profile/orders/:id" element={<OrderDetails />} />
         </Route>

@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 // import ProductCard from '../components/ProductCard';
 import Pagination from '../components/Pagination';
 import useProducts from '../hooks/useProducts';
+import ErrorState from '../components/ErrorState'; // Imported ErrorState
 import { categoryKey, effectivePrice, ratingOf } from '../services/productService';
 
 const PAGE_SIZE = 12;
@@ -28,7 +29,6 @@ export default function Products() {
   const sort = params.get('sort') || '';
   const page = Number(params.get('page')) || 1;
 
-  // Filters live in the URL, so links from Home and the Navbar search work
   const update = (patch) => {
     const next = new URLSearchParams(params);
     Object.entries(patch).forEach(([k, v]) => (v === '' || v == null ? next.delete(k) : next.set(k, String(v))));
@@ -109,10 +109,8 @@ export default function Products() {
               {Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-[430px] animate-pulse rounded-2xl bg-surface-2" />)}
             </div>
           ) : error ? (
-            <div role="alert" className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-8 text-center text-rose-500">
-              <p>{error}</p>
-              <button onClick={reload} className="mt-3 font-semibold underline">Try again</button>
-            </div>
+            // Replaced the custom error box with ErrorState
+            <ErrorState message={error} onRetry={reload} />
           ) : visible.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line p-16 text-center text-muted">
               <p className="text-lg">No products match your filters.</p>
