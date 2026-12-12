@@ -35,7 +35,7 @@ export default function Login() {
   return (
     <div className="mx-auto flex min-h-[70vh] w-full max-w-md items-center px-4 py-12">
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="w-full space-y-5 rounded-3xl border border-line bg-surface p-8 shadow-sm">
-        <img src="/logo.png" alt="Koda Store" className="mx-auto h-20 rounded bg-white" />
+        <img src="/logo.png" alt="Seven Store" className="mx-auto h-20 rounded bg-white" />
         <div className="text-center">
           <h1 className="text-3xl font-bold text-fg">Welcome Back</h1>
           <p className="mt-2 text-muted">Sign in to continue shopping</p>

@@ -25,13 +25,13 @@ const card =
 const input =
   'w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-900 dark:text-white';
 
-const errText = 'mt-1 text-xs text-red-500';
+const errText = 'mt-1 text-xs text-red-500 dark:text-red-400';
 
 const btnPrimary =
   'inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60';
 
 const btnOutline =
-  'rounded-lg border border-indigo-600 px-5 py-2.5 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-slate-700';
+  'rounded-lg border border-indigo-600 px-5 py-2.5 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 dark:border-indigo-400 dark:text-indigo-300 dark:hover:bg-slate-700';
 
 /* ---------- بيانات المستخدم ---------- */
 
@@ -87,7 +87,7 @@ function ProfileCard({ user, onUpdated }) {
             className="h-24 w-24 rounded-full object-cover"
           />
         ) : (
-          <div className="grid h-24 w-24 place-items-center rounded-full bg-indigo-100 text-3xl font-bold uppercase text-indigo-600">
+          <div className="grid h-24 w-24 place-items-center rounded-full bg-indigo-100 text-3xl font-bold uppercase text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300">
             {user?.username?.[0] || '?'}
           </div>
         )}
@@ -111,7 +111,7 @@ function ProfileCard({ user, onUpdated }) {
         <>
           <ul className="mt-6 space-y-3 text-slate-700 dark:text-slate-200">
             <li className="flex items-center gap-3">
-              <Mail size={18} className="text-slate-400" />
+              <Mail size={18} className="text-slate-400 dark:text-slate-500" />
               {user?.email}
             </li>
 
@@ -237,7 +237,7 @@ function AddressesCard({ user }) {
   return (
     <section className={card}>
       <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">
-        <MapPin size={20} className="text-indigo-600" />
+        <MapPin size={20} className="text-indigo-600 dark:text-indigo-400" />
         Addresses
       </h3>
 
@@ -334,7 +334,7 @@ function PasswordCard({ email }) {
   return (
     <section className={card}>
       <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">
-        <Lock size={20} className="text-indigo-600" />
+        <Lock size={20} className="text-indigo-600 dark:text-indigo-400" />
         Change Password
       </h3>
 
@@ -481,7 +481,7 @@ export default function Profile() {
 
   if (!user) {
     return (
-      <p className="py-20 text-center text-red-500">
+      <p className="py-20 text-center text-red-500 dark:text-red-400">
         Could not load profile.
       </p>
     );

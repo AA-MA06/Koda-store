@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Heart, ImageOff, Loader2, ShoppingCart, Star } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { getErrorMessage } from '../api/axios';

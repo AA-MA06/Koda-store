@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from '../components/dropdown-menu';
 import useProducts from '../hooks/useProducts';
+import { categoryKey, effectivePrice, ratingOf } from '../services/productService';
 import useProductSearch from '../hooks/useProductSearch';
 import { buildSubcategories, categoryLabel } from '../services/productService';
 
@@ -30,25 +31,11 @@ export default function Products() {
   const { products: allProducts, categories, brands, tags: availableTags, reload: reloadCatalog } = useProducts();
   const [params, setParams] = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
 
   const topRef = useRef(null);
 
 
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains("dark"));
-    });
-
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const control = `h-12 rounded-2xl border border-line ${isDark ? "bg-[#162036] border-slate-700/80 text-slate-100" : "bg-surface text-fg"} text-sm shadow-sm outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15`;
+  const control = `h-12 rounded-2xl border border-line bg-surface text-fg dark:border-slate-700/80 dark:bg-[#162036] dark:text-slate-100 text-sm shadow-sm outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15`;
   const grid = 'grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 2xl:grid-cols-4';
 
   const search = params.get('search') || '';
@@ -190,7 +177,7 @@ export default function Products() {
       <div className="mx-auto w-full max-w-[1600px] px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
         {/* Header */}
         <header className="mb-6 sm:mb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Koda Store</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Seven Store</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-fg sm:text-4xl">
             {category ? categoryLabel(category) : 'All Products'}
           </h1>
@@ -257,7 +244,7 @@ export default function Products() {
                       <DropdownMenuRadioItem
                         key={s.value || 'default'}
                         value={s.value}
-                        className={`py-2 pl-3 pr-8 ${sort === s.value ? 'bg-accent/10 font-semibold text-accent bg-indigo-500/20 text-indigo-300' : ''}`}
+                        className={`py-2 pl-3 pr-8 ${sort === s.value ? 'bg-accent/10 font-semibold text-accent dark:bg-indigo-500/20 dark:text-indigo-300' : ''}`}
                       >
                         {s.label}
                       </DropdownMenuRadioItem>

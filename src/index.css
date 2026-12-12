@@ -3,9 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --bg: 248 250 252;
   --surface: 255 255 255;
-  --surface-2: 241 245 249;
+  --surface-2: 248 250 252;
   --fg: 15 23 42;
   --fg-soft: 51 65 85;
   --muted: 100 116 139;
@@ -15,44 +14,30 @@
 }
 
 .dark {
-  --bg: 5 10 24;
   --surface: 15 23 42;
   --surface-2: 30 41 59;
-  --fg: 241 245 249;
+  --fg: 248 250 252;
   --fg-soft: 203 213 225;
   --muted: 148 163 184;
-  --line: 38 50 74;
+  --line: 51 65 85;
   --accent: 99 102 241;
   --accent-fg: 255 255 255;
-  color-scheme: dark;
 }
 
-@layer base {
-  body {
-    background-color: rgb(var(--bg));
-    color: rgb(var(--fg));
-    @apply font-sans antialiased transition-colors duration-200;
-  }
+html { color-scheme: light; }
+html.dark { color-scheme: dark; } /* native scrollbars, inputs, date pickers follow the theme */
+
+body {
+  background-color: rgb(var(--surface));
+  color: rgb(var(--fg));
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-@layer utilities {
-
-  .no-spin::-webkit-outer-spin-button,
-  .no-spin::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-
-  .no-spin {
-    -moz-appearance: textfield;
-    appearance: textfield;
-  }
-
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
+/* Browser autofill paints inputs light-yellow/white in dark mode */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:focus {
+  -webkit-text-fill-color: rgb(var(--fg));
+  box-shadow: 0 0 0 1000px rgb(var(--surface-2)) inset;
+  caret-color: rgb(var(--fg));
 }
