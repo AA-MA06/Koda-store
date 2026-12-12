@@ -2,4 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-body { @apply bg-white text-slate-900 font-sans antialiased; }
+:root {
+  --bg: 248 250 252;
+  --surface: 255 255 255;
+  --surface-2: 241 245 249;
+  --fg: 15 23 42;
+  --fg-soft: 51 65 85;
+  --muted: 100 116 139;
+  --line: 226 232 240;
+  --accent: 79 70 229;
+  --accent-fg: 255 255 255;
+}
+
+.dark {
+  --bg: 5 10 24;
+  --surface: 15 23 42;
+  --surface-2: 30 41 59;
+  --fg: 241 245 249;
+  --fg-soft: 203 213 225;
+  --muted: 148 163 184;
+  --line: 38 50 74;
+  --accent: 99 102 241;
+  --accent-fg: 255 255 255;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    @apply font-sans antialiased transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+
+  .no-spin::-webkit-outer-spin-button,
+  .no-spin::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .no-spin {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -5,6 +5,7 @@ import UserRoute from "./routes/UserRoute";
 import PagePlaceholder from "./pages/PagePlaceholder";
 
 import Products from "./pages/Products";
+import ProductDetails from "./pages/ProductDetails";
 import Login from "./pages/Login";
 import Cart from "./pages/Cart";
 
@@ -25,7 +26,7 @@ export default function App() {
         <Route path="/" element={P("Home")} />
 {/* <Route path="/" element={<Home />} />  */}
         <Route path="/products" element={<Products />} />
-        <Route path="/products/:id" element={P("Product Detail")} />
+        <Route path="/products/:id" element={<ProductDetails />} />
 
       
         <Route element={<GuestRoute />}>
@@ -37,11 +38,7 @@ export default function App() {
 
   
         <Route element={<UserRoute />}>
- feature/cart-wishlist
           <Route path="/cart" element={<Cart />} />
-
-          <Route path="/cart" element={P("Cart")} />
- main
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/checkout" element={P("Checkout")} />
           <Route path="/checkout/payment" element={P("Payment")} />

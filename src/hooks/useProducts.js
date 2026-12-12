@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getErrorMessage } from '../api/axios';
-import { buildCategories, getAllProducts } from '../services/productService';
+import { buildBrands, buildCategories, buildTags, getAllProducts } from '../services/productService';
 
 // Small cache shared by Home and Products. It refreshes after 30 seconds,
 // so new products and categories from the admin show up quickly.
@@ -34,5 +34,8 @@ export default function useProducts() {
   useEffect(() => { load(); }, [load]);
 
   const categories = useMemo(() => buildCategories(products), [products]);
-  return { products, categories, loading, error, reload: () => load(true) };
+  const brands = useMemo(() => buildBrands(products), [products]);
+  const tags = useMemo(() => buildTags(products), [products]);
+
+  return { products, categories, brands, tags, loading, error, reload: () => load(true) };
 }

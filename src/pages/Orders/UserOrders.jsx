@@ -131,7 +131,7 @@ export default function MyOrders() {
 
     return (
         <div
-            className={`min-h-[calc(100vh-9.5rem)] max-w-7xl px-4 py-8 transition-colors sm:px-6 lg:px-8 rounded-2xl ${isDark ? 'bg-neutral-950' : 'bg-slate-50/70'
+            className={`min-h-[calc(100vh-9.5rem)] mx-auto mt-6 max-w-7xl px-4 py-8 transition-colors sm:px-6 lg:px-8 rounded-2xl ${isDark ? 'bg-[#162036] border-slate-700/80 text-slate-100' : 'bg-slate-50/70'
                 }`}
         >
             <div className="mx-auto max-w-4xl">
@@ -153,7 +153,7 @@ export default function MyOrders() {
                     )}
                 </div>
 
-                {/* Initial Skeleton Loading State */}
+                {/* Skeleton loading state */}
                 {isLoading ? (
                     <div className="space-y-4">
                         {Array.from({ length: 4 }).map((_, idx) => (
@@ -202,7 +202,7 @@ export default function MyOrders() {
                         </Button>
                     </div>
                 ) : orders.length === 0 ? (
-                    /* Empty State */
+                    /* Empty state */
                     <div
                         className={`flex flex-col items-center justify-center rounded-2xl border px-6 py-14 text-center shadow-xs transition-all duration-200 ${isDark
                             ? 'border-neutral-800 bg-neutral-900 hover:border-neutral-700 hover:shadow-lg hover:shadow-black/40'
@@ -239,7 +239,7 @@ export default function MyOrders() {
                         </Button>
                     </div>
                 ) : (
-                    /* Orders List */
+                    /* Orders list */
                     <>
                         <div className="space-y-4">
                             {orders.map((order) => {
@@ -260,7 +260,7 @@ export default function MyOrders() {
                                             : 'border-slate-200/80 bg-white hover:border-indigo-300 hover:shadow-md'
                                             }`}
                                     >
-                                        {/* Left Column: Order Code + Status Pill, Date, Item Count */}
+                                        {/* Left : Order code + Status pill, Date, Item count */}
                                         <div className="min-w-0 space-y-1">
                                             <div className="flex flex-wrap items-center gap-2.5">
                                                 <span
@@ -298,7 +298,7 @@ export default function MyOrders() {
                                             </p>
                                         </div>
 
-                                        {/* Right Column: Price + Chevron */}
+                                        {/* Right : Price + Chevron */}
                                         <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
                                             <span
                                                 className={`text-sm font-bold tabular-nums sm:text-base ${isDark ? 'text-indigo-400' : 'text-indigo-600'
@@ -318,7 +318,7 @@ export default function MyOrders() {
                             })}
                         </div>
 
-                        {/* Load More Button */}
+                        {/* "Load More" btn */}
                         {hasMoreOrders && (
                             <div className="mt-8 flex justify-center">
                                 <Button
