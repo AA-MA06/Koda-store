@@ -11,12 +11,7 @@ import { categoryKey, effectivePrice, idOf, imageOf, inStock, ratingOf, reviewCo
 
 const money = (n) => `EGP ${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 
-/*
-  Card colours. Each entry = light theme (default) + "theme-dark:" overrides,
-  applied when the Navbar switches the site to dark mode.
-  Light: white card, slate text, indigo accent.
-  Dark:  deep navy card, soft slate text, brighter indigo accent with a subtle glow.
-*/
+// card colors
 const c = {
   card: 'bg-white ring-slate-200/80 shadow-slate-200/60 hover:ring-indigo-300 hover:shadow-indigo-500/10 theme-dark:bg-[#0F172A] theme-dark:ring-white/10 theme-dark:shadow-black/40 theme-dark:hover:ring-indigo-400/50 theme-dark:hover:shadow-indigo-500/20',
   media: 'bg-slate-100 theme-dark:bg-slate-800',
@@ -36,7 +31,6 @@ const c = {
   focus: 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white theme-dark:focus-visible:ring-indigo-400 theme-dark:focus-visible:ring-offset-[#0F172A]',
 };
 
-// Image takes the top part of the card: square on phones, 4:3 from "sm" up (about half the card)
 const mediaShape = 'relative aspect-square w-full overflow-hidden sm:aspect-[4/3]';
 const shimmer = 'absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent to-transparent bg-[length:200%_100%]';
 
@@ -100,12 +94,11 @@ export default function ProductCard({ product, index = 0 }) {
   };
 
   return (
-    // ring (box-shadow) instead of border, so the image sits flush with the card's top edges
     <article
       style={{ animationDelay: `${Math.min(index, 11) * 40}ms` }}
       className={`group relative flex h-full animate-fade-up flex-col overflow-hidden rounded-2xl shadow-md ring-1 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl motion-reduce:animate-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${c.card}`}
     >
-      {/* Image: fills the top of the card edge to edge */}
+      {/* product image */}
       <div className={`${mediaShape} ${c.media}`}>
         <Link to={url} tabIndex={-1} aria-hidden="true" className="absolute inset-0 block">
           {showImg && !imgLoaded && <div className={`${shimmer} ${c.shimmer}`} />}
@@ -129,7 +122,7 @@ export default function ProductCard({ product, index = 0 }) {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/15 to-transparent theme-dark:from-black/40" />
         </Link>
 
-        {/* Badges */}
+        {/* badges */}
         <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5 sm:left-3 sm:top-3">
           {discount > 0 && available && (
             <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[11px] font-bold text-white shadow-md shadow-rose-500/30 sm:px-2.5 sm:text-xs">
@@ -143,7 +136,7 @@ export default function ProductCard({ product, index = 0 }) {
           )}
         </div>
 
-        {/* Wishlist */}
+        {/* wishlist btn */}
         <button
           type="button"
           onClick={handleHeart}
@@ -156,7 +149,7 @@ export default function ProductCard({ product, index = 0 }) {
         </button>
       </div>
 
-      {/* Details */}
+      {/* product details */}
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         {category && (
           <span className={`truncate text-[11px] font-semibold uppercase tracking-wider ${c.category}`}>{category}</span>
@@ -219,7 +212,7 @@ export default function ProductCard({ product, index = 0 }) {
   );
 }
 
-// Placeholder with the same shape and theme colours as the card, shown while products load
+// placeholder
 export function ProductCardSkeleton() {
   const bar = 'rounded-md bg-slate-100 theme-dark:bg-slate-800';
   return (

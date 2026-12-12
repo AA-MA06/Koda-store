@@ -117,11 +117,10 @@ function HomeProductCard({ product }) {
           type="button"
           onClick={handleWishlist}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className={`absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border backdrop-blur-sm transition-colors ${
-            wishlisted
+          className={`absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border backdrop-blur-sm transition-colors ${wishlisted
               ? 'border-rose-500 bg-rose-500 text-white'
               : 'border-line bg-surface/90 text-fg-soft hover:text-rose-500'
-          }`}
+            }`}
         >
           <Heart size={16} className={wishlisted ? 'fill-current' : ''} />
         </button>
@@ -171,7 +170,7 @@ export default function Home() {
 
   return (
     <div className="space-y-16 pb-16">
-      {/* Full-width Hero */}
+      {/* Hero section */}
       <section className="relative overflow-hidden bg-[#050A18] text-white">
         <div
           aria-hidden="true"
@@ -184,11 +183,6 @@ export default function Home() {
 
         <div className="relative mx-auto grid max-w-[1600px] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
           <div className="space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300">
-              <Sparkles size={14} />
-              Curated Online Store
-            </span>
-
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Discover Essentials Built for <span className="text-indigo-400">Everyday Life</span>
             </h1>
@@ -229,7 +223,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Hero Spotlight Card */}
+          {/* right column */}
           <div className="mx-auto w-full max-w-md lg:ml-auto">
             {heroSpotlight ? (
               <Link

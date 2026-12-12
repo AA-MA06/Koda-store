@@ -40,6 +40,7 @@ import {
 
 const money = (n) => `EGP ${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 
+// prod's skeleton
 function ProductDetailsSkeleton() {
   const bar = 'animate-pulse rounded-xl bg-surface-2';
   return (
@@ -235,7 +236,7 @@ export default function ProductDetails() {
   return (
     <div className="min-h-screen bg-bg">
       <div className="mx-auto w-full max-w-7xl animate-fade-up px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
-        {/* Breadcrumb */}
+        {/* breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-muted sm:text-sm">
           <Link to="/products" className="transition hover:text-accent">Shop</Link>
           {rawCategory && (
@@ -253,9 +254,9 @@ export default function ProductDetails() {
           <span className="truncate font-medium text-fg">{product.name}</span>
         </nav>
 
-        {/* Top 2-column layout */}
+        {/* top 2-column layout */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
-          {/* Left: product images */}
+          {/* left: prod's images */}
           <div className="space-y-3">
             <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-surface shadow-sm sm:aspect-[4/3] lg:aspect-square">
               {currentImg ? (
@@ -271,7 +272,7 @@ export default function ProductDetails() {
                 </div>
               )}
 
-              {/* Badges */}
+              {/* badges */}
               <div className="pointer-events-none absolute left-4 top-4 flex flex-col items-start gap-2">
                 {discount > 0 && available && (
                   <span className="rounded-full bg-rose-500 px-3 py-1 text-xs font-bold text-white shadow-md shadow-rose-500/30">
@@ -311,7 +312,7 @@ export default function ProductDetails() {
               )}
             </div>
 
-            {/* Thumbnail strip */}
+            {/* thumbnail */}
             {images.length > 1 && (
               <div className="no-scrollbar flex gap-2.5 overflow-x-auto pb-1">
                 {images.map((url, idx) => {
@@ -336,9 +337,9 @@ export default function ProductDetails() {
             )}
           </div>
 
-          {/* Right: product info */}
+          {/* right: prod's info */}
           <div className="flex flex-col space-y-5">
-            {/* Brand & Category badges */}
+            {/* brand & category badges */}
             <div className="flex flex-wrap items-center gap-2">
               {brand && (
                 <Link
@@ -366,12 +367,12 @@ export default function ProductDetails() {
               )}
             </div>
 
-            {/* Product name */}
+            {/* prod's name */}
             <h1 className="text-2xl font-extrabold tracking-tight text-fg sm:text-3xl lg:text-4xl">
               {product.name}
             </h1>
 
-            {/* Rating & Stock Status */}
+            {/* rating & stock status */}
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
@@ -408,7 +409,7 @@ export default function ProductDetails() {
               )}
             </div>
 
-            {/* Price & Discount */}
+            {/* price & discount */}
             <div className="flex flex-wrap items-baseline gap-3 pt-1">
               <span className="text-3xl font-extrabold tracking-tight text-accent sm:text-4xl">
                 {money(final)}
@@ -423,7 +424,7 @@ export default function ProductDetails() {
               )}
             </div>
 
-            {/* Quantity & Add to Cart & Wishlist */}
+            {/* quantity & Add to Cart & wishlist btn*/}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <div className="inline-flex h-12 items-center rounded-xl border border-line bg-surface">
                 <button
@@ -487,14 +488,14 @@ export default function ProductDetails() {
               </button>
             </div>
 
-            {/* short description */}
+            {/* short desc */}
             {product.shortDescription && (
               <p className="text-sm leading-relaxed text-fg-soft sm:text-base">
                 {product.shortDescription}
               </p>
             )}
 
-            {/* Metadata & Tags */}
+            {/* Metadata & tags */}
             {(product.sku || tags.length > 0) && (
               <div className="space-y-3 border-t border-line pt-4 text-xs text-muted">
                 {product.sku && (
@@ -523,7 +524,7 @@ export default function ProductDetails() {
           </div>
         </div>
 
-        {/* Description & reviews */}
+        {/* desc & reviews */}
         <div ref={tabsRef} className="mt-12 scroll-mt-24">
           <div role="tablist" aria-label="Product details tabs" className="flex gap-6 border-b border-line">
             {[
@@ -557,7 +558,7 @@ export default function ProductDetails() {
                   {product.description || product.shortDescription || 'No detailed description available.'}
                 </p>
 
-                {/* Quick summary */}
+                {/* quick summary */}
                 <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-surface p-5 text-sm sm:grid-cols-4">
                   <div>
                     <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Category</dt>
@@ -590,7 +591,7 @@ export default function ProductDetails() {
           </div>
         </div>
 
-        {/* Related Products */}
+        {/* related prods */}
         <RelatedProducts currentProduct={product} />
       </div>
     </div>

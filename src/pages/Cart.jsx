@@ -1,94 +1,137 @@
 
-import { useState } from 'react';
-// import './TempCart.jsx';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { Loader2 } from 'lucide-react';
+import { getErrorMessage } from '../api/axios';
+import { useCart } from '../context/CartContext';
+import {
+  applyCartCoupon,
+  clearCart,
+  removeCartCoupon,
+  removeCartItem,
+  updateCartItemQuantity,
+} from '../services/cartService';
 import './Cart.css';
 
-const initialItems = [
-  {
-    id: 1,
-    name: 'Razer DeathAdder V3 Pro',
-    category: 'Gaming Mouse',
-    price: 89.99,
-    quantity: 1,
-    image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=300',
-  },
-  {
-    id: 2,
-    name: 'Wireless Headphones',
-    category: 'Audio',
-    price: 129.99,
-    quantity: 2,
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300',
-  },
-  {
-    id: 3,
-    name: 'Smart Watch',
-    category: 'Accessories',
-    price: 159.99,
-    quantity: 1,
-    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300',
-  },
-];
-
 export default function Cart() {
-  const [items, setItems] = useState(initialItems);
-
+  const navigate = useNavigate();
+  const { cart, cartItems: items, loading, refreshCart } = useCart();
 
   const [couponCode, setCouponCode] = useState('');
-  const [discount, setDiscount] = useState(0);
   const [couponMessage, setCouponMessage] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
-  const updateQuantity = (id, amount) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === id
-          ? { ...item, quantity: Math.max(1, item.quantity + amount) }
-          : item
-      )
-    );
-  };
+  const [removingId, setRemovingId] = useState(null);
+  const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    refreshCart();
+  }, [refreshCart]);
 
-  const removeItem = (id) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
-  };
-
-
-  const handleClearCart = () => {
-    setItems([]);
-    setDiscount(0);
-    setCouponCode('');
-    setCouponMessage('');
-    setCouponApplied(false);
-  };
-
-
-  const applyCoupon = () => {
-    const code = couponCode.trim().toUpperCase();
-
-    if (code === 'SAVE10') {
-      setDiscount(10);
-      setCouponMessage('10% discount applied successfully!');
-      setCouponApplied(true);
-    } else if (code === 'SAVE20') {
-      setDiscount(20);
-      setCouponMessage('20% discount applied successfully!');
+  useEffect(() => {
+    if (cart.coupon) {
+      setCouponCode(cart.coupon);
       setCouponApplied(true);
     } else {
-      setDiscount(0);
-      setCouponMessage('Invalid coupon code. Try again.');
       setCouponApplied(false);
+    }
+  }, [cart.coupon]);
+
+  const updateQuantity = async (item, amount) => {
+    const new_quantity = item.quantity + amount;
+    if (new_quantity < 1 || new_quantity > 100 || busy) return;
+
+    try {
+      setBusy(true);
+      await updateCartItemQuantity(item.productId, new_quantity);
+      await refreshCart();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+      await refreshCart();
+    } finally {
+      setBusy(false);
     }
   };
 
+  const removeItem = async (productId) => {
+    if (busy) return;
 
-  const subtotal = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+    try {
+      setBusy(true);
+      setRemovingId(productId);
+      await removeCartItem(productId);
+      await refreshCart();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+      await refreshCart();
+    } finally {
+      setRemovingId(null);
+      setBusy(false);
+    }
+  };
 
-  const discountAmount = (subtotal * discount) / 100;
-  const total = subtotal - discountAmount;
+  const handleClearCart = async () => {
+    if (busy) return;
+
+    try {
+      setBusy(true);
+      await clearCart();
+      setCouponCode('');
+      setCouponMessage('');
+      setCouponApplied(false);
+      await refreshCart();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+      await refreshCart();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const applyCoupon = async () => {
+    if (busy) return;
+    const code = couponCode.trim().toUpperCase();
+
+    if (!code) {
+      if (cart.coupon) {
+        try {
+          setBusy(true);
+          const res = await removeCartCoupon();
+          setCouponMessage(res?.message || 'Coupon removed.');
+          setCouponApplied(false);
+          await refreshCart();
+        } catch (err) {
+          setCouponMessage(getErrorMessage(err));
+          setCouponApplied(false);
+          await refreshCart();
+        } finally {
+          setBusy(false);
+        }
+      } else {
+        setCouponMessage('Please enter a coupon code.');
+        setCouponApplied(false);
+      }
+      return;
+    }
+
+    try {
+      setBusy(true);
+      const res = await applyCartCoupon(code);
+      setCouponMessage(res?.message || 'Coupon applied successfully!');
+      setCouponApplied(true);
+      await refreshCart();
+    } catch (err) {
+      setCouponMessage(getErrorMessage(err));
+      setCouponApplied(false);
+      await refreshCart();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const subtotal = cart.subtotal;
+  const discountAmount = cart.discountAmount;
+  const total = cart.total;
 
   return (
     <div className="cart-page">
@@ -97,7 +140,11 @@ export default function Cart() {
         <p>You have {items.length} items in your cart</p>
       </div>
 
-      {items.length === 0 ? (
+      {loading && items.length === 0 ? (
+        <div className="empty-cart">
+          <h2>Loading your cart...</h2>
+        </div>
+      ) : items.length === 0 ? (
         <div className="empty-cart">
           <div className="empty-cart-icon">🛒</div>
           <h2>Your Cart is Empty</h2>
@@ -105,7 +152,7 @@ export default function Cart() {
             Looks like you haven't added anything to your cart yet.
           </p>
 
-          <button onClick={() => (window.location.href = '/products')}>
+          <button onClick={() => navigate('/products')}>
             Continue Shopping
           </button>
         </div>
@@ -118,7 +165,7 @@ export default function Cart() {
           <div className="cart-content">
             <div className="cart-products">
               {items.map((item) => (
-                <div className="cart-product" key={item.id}>
+                <div className="cart-product" key={item._id || item.productId}>
                   <img src={item.image} alt={item.name} />
 
                   <div className="product-info">
@@ -128,13 +175,13 @@ export default function Cart() {
                   </div>
 
                   <div className="quantity-control">
-                    <button onClick={() => updateQuantity(item.id, -1)}>
+                    <button onClick={() => updateQuantity(item, -1)}>
                       −
                     </button>
 
                     <span>{item.quantity}</span>
 
-                    <button onClick={() => updateQuantity(item.id, 1)}>
+                    <button onClick={() => updateQuantity(item, 1)}>
                       +
                     </button>
                   </div>
@@ -145,9 +192,14 @@ export default function Cart() {
 
                   <button
                     className="remove-btn"
-                    onClick={() => removeItem(item.id)}
+                    disabled={busy}
+                    onClick={() => removeItem(item.productId)}
                   >
-                    Remove
+                    {removingId === item.productId ? (
+                      <Loader2 size={16} className="loader animate-spin" />
+                    ) : (
+                      'Remove'
+                    )}
                   </button>
                 </div>
               ))}
@@ -174,8 +226,6 @@ export default function Cart() {
                     onChange={(e) => {
                       setCouponCode(e.target.value);
                       setCouponMessage('');
-                      setDiscount(0);
-                      setCouponApplied(false);
                     }}
                   />
 
@@ -202,9 +252,9 @@ export default function Cart() {
               </div>
 
 
-              {discount > 0 && (
+              {discountAmount > 0 && (
                 <div className="summary-row discount-row">
-                  <span>Discount ({discount}%)</span>
+                  <span>Discount{cart.coupon ? ` (${cart.coupon})` : ''}</span>
                   <strong>-${discountAmount.toFixed(2)}</strong>
                 </div>
               )}
@@ -215,7 +265,10 @@ export default function Cart() {
                 <strong>${total.toFixed(2)}</strong>
               </div>
 
-              <button className="checkout-btn">
+              <button
+                className="checkout-btn"
+                onClick={() => navigate('/checkout')}
+              >
                 Proceed to Checkout
               </button>
             </div>
