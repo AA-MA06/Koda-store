@@ -191,7 +191,7 @@ export default function Products() {
       <div className="mx-auto w-full max-w-[1600px] px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
         {/* Header */}
         <header className="mb-6 sm:mb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Koda Store</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Seven Store</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-fg sm:text-4xl">
             {category ? categoryLabel(category) : 'All Products'}
           </h1>

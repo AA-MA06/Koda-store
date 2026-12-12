@@ -54,7 +54,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#050A18]">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link to="/" className="shrink-0">
-          <img src="/logo.png" alt="Koda Store" className="h-12 rounded bg-white p-1" />
+          <img src="/logo.png" alt="Seven Store" className="h-12 rounded bg-white p-1" />
         </Link>
 
         <nav className="hidden gap-1 rounded-full border border-white/10 bg-white/5 p-1.5 md:flex">
