@@ -4,6 +4,7 @@ import GuestRoute from "./routes/GuestRoute";
 import UserRoute from "./routes/UserRoute";
 import PagePlaceholder from "./pages/PagePlaceholder";
 
+import Home from "./pages/Home";
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
 import Login from "./pages/Login";
@@ -23,8 +24,7 @@ export default function App() {
     <Routes>
       <Route element={<MainLayout />}>
       
-        <Route path="/" element={P("Home")} />
-{/* <Route path="/" element={<Home />} />  */}
+        <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={<ProductDetails />} />
 

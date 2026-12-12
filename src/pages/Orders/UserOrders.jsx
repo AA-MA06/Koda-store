@@ -18,7 +18,7 @@ function Skeleton({ classNames, ...props }) {
     return (
         <div
             data-slot="skeleton"
-            className={`animate-pulse rounded-md bg-neutral-200 dark:bg-neutral-800 ${classNames}`}
+            className={`animate-pulse rounded-md bg-neutral-200 dark:bg-slate-700 ${classNames}`}
             {...props}
         />
     );
@@ -26,8 +26,7 @@ function Skeleton({ classNames, ...props }) {
 
 const checkDarkTheme = () => {
     if (typeof window === 'undefined') return false;
-    const theme = localStorage.getItem('theme');
-    return theme === 'dark';
+    return document.documentElement.classList.contains('dark');
 };
 
 const statuseBadgesthemes = (status = '', isDark = false) => {
@@ -131,7 +130,7 @@ export default function MyOrders() {
 
     return (
         <div
-            className={`min-h-[calc(100vh-9.5rem)] mx-auto mt-6 max-w-7xl px-4 py-8 transition-colors sm:px-6 lg:px-8 rounded-2xl ${isDark ? 'bg-[#162036] border-slate-700/80 text-slate-100' : 'bg-slate-50/70'
+            className={`min-h-[calc(100vh-9.5rem)] mx-auto mt-6 max-w-7xl px-4 py-8 transition-colors sm:px-6 lg:px-8 rounded-2xl ${isDark ? 'bg-surface-2 border-slate-700/80 text-slate-100' : 'bg-slate-50/70'
                 }`}
         >
             <div className="mx-auto max-w-4xl">
@@ -160,7 +159,7 @@ export default function MyOrders() {
                             <div
                                 key={idx}
                                 className={`flex items-center justify-between rounded-2xl border p-5 shadow-xs ${isDark
-                                    ? 'border-neutral-800 bg-neutral-900'
+                                    ? 'border-slate-700 bg-slate-800'
                                     : 'border-slate-200/80 bg-white'
                                     }`}
                             >
@@ -183,7 +182,7 @@ export default function MyOrders() {
                     /* Error State */
                     <div
                         className={`rounded-2xl border p-8 text-center shadow-xs transition-all duration-200 ${isDark
-                            ? 'border-red-900/50 bg-neutral-900 hover:shadow-lg hover:shadow-black/40'
+                            ? 'border-red-900/50 bg-slate-800 hover:shadow-lg hover:shadow-black/40'
                             : 'border-red-200 bg-white hover:shadow-md'
                             }`}
                     >
@@ -205,7 +204,7 @@ export default function MyOrders() {
                     /* Empty state */
                     <div
                         className={`flex flex-col items-center justify-center rounded-2xl border px-6 py-14 text-center shadow-xs transition-all duration-200 ${isDark
-                            ? 'border-neutral-800 bg-neutral-900 hover:border-neutral-700 hover:shadow-lg hover:shadow-black/40'
+                            ? 'border-slate-700 bg-slate-800 hover:border-slate-600 hover:shadow-lg hover:shadow-black/40'
                             : 'border-slate-200/80 bg-white hover:border-slate-300/90 hover:shadow-md'
                             }`}
                     >
@@ -256,7 +255,7 @@ export default function MyOrders() {
                                         type="button"
                                         onClick={() => navigate(`/profile/orders/${orderId}`)}
                                         className={`group flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 text-left shadow-xs transition-all duration-200 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none sm:px-6 sm:py-5 ${isDark
-                                            ? 'border-neutral-800 bg-neutral-900 hover:border-indigo-700 hover:shadow-lg hover:shadow-black/40'
+                                            ? 'border-slate-700 bg-slate-800 hover:border-indigo-700 hover:shadow-lg hover:shadow-black/40'
                                             : 'border-slate-200/80 bg-white hover:border-indigo-300 hover:shadow-md'
                                             }`}
                                     >
@@ -327,7 +326,7 @@ export default function MyOrders() {
                                     onClick={handleLoadMore}
                                     disabled={isLoadingMore}
                                     className={`min-w-[160px] rounded-full px-6 shadow-xs transition-all duration-200 ${isDark
-                                        ? 'border-neutral-700 bg-neutral-900 text-neutral-200 hover:bg-neutral-800 hover:shadow-lg hover:shadow-black/40'
+                                        ? 'border-slate-600 bg-slate-800 text-neutral-200 hover:bg-slate-700 hover:shadow-lg hover:shadow-black/40'
                                         : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 hover:shadow-md'
                                         }`}
                                 >

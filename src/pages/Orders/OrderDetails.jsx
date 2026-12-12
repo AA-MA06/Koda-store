@@ -30,7 +30,7 @@ import {
 
 const checkDarkTheme = () => {
     if (typeof window === 'undefined') return false;
-    return localStorage.getItem('theme') === 'dark';
+    return document.documentElement.classList.contains('dark');
 };
 
 const statuseBadgesthemes = (status = '', isDark = false) => {
@@ -68,7 +68,7 @@ function Skeleton({ classNames = '', isDark = false, ...props }) {
     return (
         <div
             data-slot="skeleton"
-            className={`animate-pulse rounded-md ${isDark ? 'bg-neutral-800' : 'bg-neutral-200'
+            className={`animate-pulse rounded-md ${isDark ? 'bg-slate-700' : 'bg-neutral-200'
                 } ${classNames}`}
             {...props}
         />
@@ -155,13 +155,13 @@ export default function OrderDetails() {
     };
 
     const cardSurfaceClasses = isDark
-        ? 'rounded-2xl border border-neutral-800 bg-neutral-900 shadow-xs transition-all duration-200 hover:border-neutral-700 hover:shadow-lg hover:shadow-black/40'
+        ? 'rounded-2xl border border-slate-700 bg-slate-800 shadow-xs transition-all duration-200 hover:border-slate-600 hover:shadow-lg hover:shadow-black/40'
         : 'rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-md';
 
     if (isLoading) {
         return (
             <div
-                className={`min-h-[calc(100vh-4rem)] px-4 py-8 transition-colors sm:px-6 lg:px-8 ${isDark ? 'bg-neutral-950' : 'bg-slate-50/70'
+                className={`min-h-[calc(100vh-4rem)] px-4 py-8 transition-colors sm:px-6 lg:px-8 ${isDark ? 'bg-surface' : 'bg-slate-50/70'
                     }`}
             >
                 <div className="mx-auto max-w-4xl space-y-6">
@@ -186,12 +186,12 @@ export default function OrderDetails() {
     if (error || !order) {
         return (
             <div
-                className={`min-h-[calc(100vh-4rem)] px-4 py-12 transition-colors sm:px-6 lg:px-8 ${isDark ? 'bg-neutral-950' : 'bg-slate-50/70'
+                className={`min-h-[calc(100vh-4rem)] px-4 py-12 transition-colors sm:px-6 lg:px-8 ${isDark ? 'bg-surface' : 'bg-slate-50/70'
                     }`}
             >
                 <div
                     className={`mx-auto max-w-xl rounded-2xl border p-8 text-center shadow-xs transition-all duration-200 ${isDark
-                            ? 'border-neutral-800 bg-neutral-900 hover:shadow-lg hover:shadow-black/40'
+                            ? 'border-slate-700 bg-slate-800 hover:shadow-lg hover:shadow-black/40'
                             : 'border-slate-200 bg-white hover:shadow-md'
                         }`}
                 >
@@ -243,7 +243,7 @@ export default function OrderDetails() {
 
     return (
         <div
-            className={`min-h-[calc(100vh-4rem)] px-4 py-8 transition-colors sm:px-6 lg:px-8 ${isDark ? 'bg-neutral-950' : 'bg-slate-50/70'
+            className={`min-h-[calc(100vh-4rem)] px-4 py-8 transition-colors sm:px-6 lg:px-8 ${isDark ? 'bg-surface' : 'bg-slate-50/70'
                 }`}
         >
             <div className="mx-auto max-w-4xl space-y-6">
@@ -323,7 +323,7 @@ export default function OrderDetails() {
                                                                 ? 'bg-indigo-500'
                                                                 : 'bg-indigo-600'
                                                             : isDark
-                                                                ? 'bg-neutral-800'
+                                                                ? 'bg-slate-700'
                                                                 : 'bg-slate-200'
                                                         }`}
                                                 />
@@ -336,7 +336,7 @@ export default function OrderDetails() {
                                                             ? 'border-indigo-500 bg-indigo-500 text-white'
                                                             : 'border-indigo-600 bg-indigo-600 text-white'
                                                         : isDark
-                                                            ? 'border-neutral-700 bg-neutral-800 text-neutral-500'
+                                                            ? 'border-slate-600 bg-slate-700 text-neutral-500'
                                                             : 'border-slate-200 bg-slate-100 text-slate-400'
                                                     }`}
                                             >
@@ -397,7 +397,7 @@ export default function OrderDetails() {
                         </p>
                     ) : (
                         <div
-                            className={`divide-y ${isDark ? 'divide-neutral-800' : 'divide-slate-100'
+                            className={`divide-y ${isDark ? 'divide-slate-700' : 'divide-slate-100'
                                 }`}
                         >
                             {items.map((item, idx) => {
@@ -515,7 +515,7 @@ export default function OrderDetails() {
                         </div>
 
                         <div
-                            className={`mt-5 border-t pt-4 ${isDark ? 'border-neutral-800' : 'border-slate-100'
+                            className={`mt-5 border-t pt-4 ${isDark ? 'border-slate-700' : 'border-slate-100'
                                 }`}
                         >
                             <div className="flex items-center justify-between gap-2">
